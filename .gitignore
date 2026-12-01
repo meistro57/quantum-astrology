@@ -18,5 +18,8 @@ composer.lock
 index.php.bak*
 wheel.svg
 
+# dependencies
+/node_modules/
+
 # PHPUnit
 .phpunit.result.cache
