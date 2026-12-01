@@ -17,7 +17,7 @@ services:
       APP_TIMEZONE: "${APP_TIMEZONE:-UTC}"
 
       DB_DRIVER: "${DB_DRIVER:-mysql}"
-      DB_HOST: "${DB_HOST:-db}"
+      DB_HOST: "db"
       DB_PORT: "${DB_PORT:-3306}"
       DB_NAME: "${DB_NAME:-quantum_astrology}"
       DB_USER: "${DB_USER:-quantum_app}"
@@ -38,6 +38,8 @@ services:
       REDIS_TIMEOUT: "${REDIS_TIMEOUT:-1.5}"
     volumes:
       - qa_storage:/var/www/html/storage
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-18082}:80"
 
   proxy:
     image: nginx:1.27-alpine
