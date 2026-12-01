@@ -6,6 +6,8 @@
 /storage/reports/*
 !/storage/reports/.gitkeep
 /storage/*.sqlite
+/storage/backups/*
+!/storage/backups/.gitkeep
 .env
 composer.lock
 *.log
