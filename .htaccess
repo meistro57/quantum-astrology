@@ -1,0 +1,18 @@
+DirectoryIndex index.php
+RewriteEngine On
+
+# Don't rewrite actual files (including .php files)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+# Don't rewrite if it's a PHP file that exists
+RewriteCond %{REQUEST_URI} !\.(php|css|js|png|jpg|jpeg|gif|ico|svg)$
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Security
+<Files ".env">
+    Require all denied
+</Files>
+
+<Files "composer.*">
+    Require all denied
+</Files>
